@@ -1,0 +1,16 @@
+{
+  "title": "Multilingual Energy Assistant",
+  "ask_placeholder": "Ask about energy (English/Bangla)...",
+  "send": "Send",
+  "language": "Language",
+  "api_base": "API Base URL",
+  "speak": "Speak",
+  "stop": "Stop",
+  "upload": "Upload satellite/weather image or GeoJSON",
+  "datasets": "Datasets",
+  "charts": "Charts",
+  "map": "Map",
+  "scenario": "Scenario Simulation",
+  "confidence": "Confidence",
+  "recommendations": "Recommendations"
+}
