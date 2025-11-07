@@ -9,16 +9,16 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@turf/turf": "^7.0.0",
+    "i18next": "^23.16.8",
+    "ky": "^1.2.4",
+    "lucide-react": "^0.460.0",
+    "maplibre-gl": "^4.7.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "ky": "^1.2.4",
-    "i18next": "^23.10.1",
     "react-i18next": "^13.5.0",
-    "maplibre-gl": "^4.7.1",
     "recharts": "^2.12.7",
-    "zustand": "^4.5.2",
-    "@turf/turf": "^7.0.0",
-    "lucide-react": "^0.460.0"
+    "zustand": "^4.5.2"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.1",
