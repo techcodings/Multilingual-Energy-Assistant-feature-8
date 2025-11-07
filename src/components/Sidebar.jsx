@@ -1,12 +1,28 @@
 import React from "react";
 import { useAppStore } from "../store/useAppStore";
-import { Plus, MessageSquare, BarChart3, Upload, Settings, Zap } from "lucide-react";
+import {
+  Plus,
+  MessageSquare,
+  BarChart3,
+  Upload,
+  Settings,
+  Zap,
+  X,
+} from "lucide-react";
 
-export default function Sidebar() {
+export default function Sidebar({ className = "", onClose }) {
   const { chats, startNewChat, loadChat, currentChatId } = useAppStore();
 
   return (
-    <aside className="sidebar">
+    <aside className={`sidebar ${className}`}>
+      {/* ✖ Close button (visible only on mobile) */}
+      <button
+        onClick={onClose}
+        className="absolute top-3 right-3 text-lime-300 hover:text-lime-100 lg:hidden"
+      >
+        <X size={22} />
+      </button>
+
       {/* ============ TOP SECTION ============ */}
       <div className="sidebar-top">
         <div className="sidebar-logo">

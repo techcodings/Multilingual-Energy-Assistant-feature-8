@@ -532,6 +532,386 @@ header {
   background: var(--accent);
   border-radius: 10px;
 }
+/* =======================================================
+ 📱 MOBILE RESPONSIVE — Neon Adaptive Layout v5.0
+======================================================= */
+
+/* ===== SIDEBAR RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .assistant-layout {
+    flex-direction: column;
+  }
+
+  /* Hide sidebar by default */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -280px;
+    width: 240px;
+    height: 100%;
+    z-index: 100;
+    transition: all 0.4s ease;
+    box-shadow: 0 0 25px rgba(150, 255, 100, 0.1);
+  }
+
+  /* When sidebar is active (menu open) */
+  .sidebar.open {
+    left: 0;
+    background: rgba(10, 25, 10, 0.95);
+    backdrop-filter: blur(16px);
+    box-shadow: 4px 0 25px rgba(160, 255, 80, 0.15);
+    animation: slideIn 0.4s ease;
+  }
+
+  /* Top header bar replaces full sidebar */
+  header {
+    position: relative;
+    z-index: 200;
+    background: rgba(10, 25, 10, 0.85);
+    border-bottom: 1px solid rgba(150, 255, 100, 0.25);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Hamburger menu button */
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(20, 40, 20, 0.4);
+    border: 1px solid rgba(180, 255, 100, 0.25);
+    border-radius: 8px;
+    padding: 8px 10px;
+    color: #baff37;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .menu-toggle:hover {
+    background: rgba(180, 255, 100, 0.1);
+    box-shadow: 0 0 10px rgba(170, 255, 100, 0.3);
+  }
+
+  /* Hide large sidebar elements */
+  .sidebar-logo h2 {
+    font-size: 1rem;
+  }
+  .new-chat-btn {
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
+
+  /* History scroll fix */
+  .chat-history {
+    max-height: calc(100vh - 260px);
+    overflow-y: auto;
+  }
+
+  /* Collapse sidebar bottom */
+  .sidebar-bottom {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Hide text labels if screen too narrow */
+  .nav-item span,
+  .settings-btn span {
+    display: none;
+  }
+
+  /* Chat & Insights Stack */
+  .chat-container {
+    grid-template-columns: 1fr !important;
+    padding: 14px;
+  }
+
+  /* Panels */
+  .card {
+    padding: 10px;
+  }
+
+  .map-container {
+    height: 200px;
+  }
+}
+
+/* ===== SMALL MOBILE (Below 480px) ===== */
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 0.95rem;
+  }
+  .new-chat-btn {
+    font-size: 0.8rem;
+    padding: 6px 8px;
+  }
+  .chat-message {
+    font-size: 0.85rem;
+  }
+  .input,
+  textarea {
+    font-size: 0.85rem;
+  }
+  .card {
+    padding: 8px;
+  }
+  .history-item {
+    font-size: 0.8rem;
+  }
+  .map-container {
+    height: 160px;
+  }
+}
+
+/* ===== Neon Slide for Mobile Menu ===== */
+@keyframes mobileSlide {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fadeIn {
+  animation: fadeIn 0.25s ease-in-out;
+}
+/* ===========================
+📱 Responsive Sidebar Toggle
+=========================== */
+@media (max-width: 1024px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -280px;
+    width: 240px;
+    height: 100vh;
+    background: rgba(10, 25, 10, 0.95);
+    backdrop-filter: blur(16px);
+    transition: all 0.4s ease;
+    z-index: 100;
+    box-shadow: 4px 0 25px rgba(160, 255, 80, 0.15);
+  }
+
+  .sidebar.open {
+    left: 0;
+    animation: mobileSlide 0.4s ease;
+  }
+
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 90;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes mobileSlide {
+    from {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+/* ==========================================
+ ⚡ ENERGYVERSE — Responsive Neon UI Upgrade v5.0
+========================================== */
+
+/* 🔹 Sidebar Animation & Style */
+.sidebar {
+  background: linear-gradient(180deg, rgba(8, 18, 8, 0.95), rgba(2, 8, 2, 0.9));
+  border-right: 1px solid rgba(186, 255, 100, 0.25);
+  box-shadow: inset -2px 0 8px rgba(150, 255, 90, 0.1);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.sidebar.open {
+  left: 0;
+  animation: slideInGlow 0.45s ease;
+}
+@keyframes slideInGlow {
+  0% {
+    transform: translateX(-40px);
+    opacity: 0;
+    box-shadow: 0 0 0 rgba(150, 255, 80, 0);
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+    box-shadow: 4px 0 20px rgba(150, 255, 80, 0.25);
+  }
+}
+
+/* 🔹 Sidebar Buttons */
+.new-chat-btn {
+  background: linear-gradient(90deg, #baff37, #8aff67);
+  color: #041304;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 12px rgba(150, 255, 80, 0.25);
+}
+.new-chat-btn:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 18px rgba(200, 255, 120, 0.45);
+}
+
+/* 🔹 Sidebar Items */
+.history-item {
+  transition: all 0.25s ease;
+}
+.history-item:hover {
+  background: rgba(180, 255, 100, 0.08);
+  color: #d9ffb9;
+  transform: translateX(3px);
+}
+.active-chat {
+  background: linear-gradient(90deg, #baff37, #8aff67);
+  color: #041304;
+  font-weight: 700;
+  box-shadow: 0 0 16px rgba(170, 255, 100, 0.4);
+}
+
+/* 🔹 Neon Overlay */
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(0, 20, 5, 0.8), rgba(0, 0, 0, 0.6));
+  backdrop-filter: blur(3px);
+  z-index: 90;
+  animation: fadeOverlay 0.3s ease;
+}
+@keyframes fadeOverlay {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 🔹 Header */
+header {
+  background: linear-gradient(90deg, rgba(6, 20, 6, 0.95), rgba(3, 10, 3, 0.9));
+  border-bottom: 1px solid rgba(170, 255, 100, 0.25);
+  box-shadow: 0 2px 18px rgba(140, 255, 80, 0.1);
+}
+header h1 {
+  text-shadow: 0 0 10px rgba(150, 255, 90, 0.4);
+  animation: glowTitle 2.5s infinite ease-in-out;
+}
+@keyframes glowTitle {
+  0%, 100% { text-shadow: 0 0 8px rgba(180, 255, 100, 0.4); }
+  50% { text-shadow: 0 0 16px rgba(200, 255, 120, 0.6); }
+}
+
+/* 🔹 Charts Panel Neon */
+.insight-section {
+  background: rgba(10, 25, 10, 0.8);
+  border: 1px solid rgba(150, 255, 80, 0.3);
+  box-shadow: 0 0 20px rgba(140, 255, 90, 0.15);
+  transition: all 0.4s ease;
+}
+.insight-section:hover {
+  box-shadow: 0 0 26px rgba(150, 255, 80, 0.3);
+  transform: translateY(-2px);
+}
+
+/* 🔹 Chart Container */
+.chart-container canvas {
+  background: linear-gradient(180deg, rgba(5, 20, 5, 0.9), rgba(1, 5, 1, 0.95));
+  border-radius: 10px;
+  border: 1px solid rgba(170, 255, 90, 0.2);
+  box-shadow: 0 0 15px rgba(150, 255, 100, 0.12);
+  padding: 8px;
+}
+
+/* 🔹 Chart Axis / Lines */
+.chart-container .recharts-cartesian-grid-horizontal line,
+.chart-container .recharts-cartesian-grid-vertical line {
+  stroke: rgba(150, 255, 100, 0.2);
+}
+.chart-container .recharts-text {
+  fill: #d9ffd9 !important;
+  font-weight: 500;
+}
+
+/* 🔹 Chart Line Color */
+.chart-container .recharts-line path {
+  stroke: #baff37 !important;
+  stroke-width: 3px !important;
+  filter: drop-shadow(0 0 6px rgba(186, 255, 80, 0.6));
+}
+
+/* 🔹 Chart Bars */
+.chart-container .recharts-bar-rectangle path {
+  fill: url(#barGradient);
+}
+svg defs linearGradient#barGradient stop:first-child {
+  stop-color: #baff37;
+}
+svg defs linearGradient#barGradient stop:last-child {
+  stop-color: #6aff67;
+}
+
+/* 🔹 Mobile Optimization */
+@media (max-width: 768px) {
+  .assistant-layout {
+    flex-direction: column;
+  }
+  .chat-container {
+    grid-template-columns: 1fr !important;
+    padding: 16px;
+  }
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -280px;
+    width: 250px;
+    height: 100vh;
+    z-index: 100;
+    transition: all 0.4s ease;
+  }
+  .sidebar.open {
+    left: 0;
+  }
+  header {
+    flex-direction: column;
+    gap: 8px;
+    padding: 0.8rem;
+  }
+  .chat-section {
+    margin-bottom: 12px;
+  }
+  .new-chat-btn {
+    width: 100%;
+  }
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 12px rgba(186, 255, 90, 0.3);
+}
 
 /* RESPONSIVE */
 @media (max-width: 768px) {
